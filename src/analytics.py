@@ -43,6 +43,19 @@ def calculate_period_return(prices):
     return period_return
 
 
+def calculate_daily_returns(prices):
+    """Return the close-to-close change, in percent, for each session after the first."""
+    daily_returns = []
+
+    for previous, current in zip(prices, prices[1:], strict=False):
+        daily_return = calculate_period_return([previous, current])
+        daily_returns.append(
+            {"date": current["date"], "ticker": current["ticker"], "value": daily_return}
+        )
+
+    return daily_returns
+
+
 def calculate_base_100(prices):
 
     if not prices:
