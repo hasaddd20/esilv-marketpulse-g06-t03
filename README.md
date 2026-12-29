@@ -416,6 +416,34 @@ Target structure:
 
 
 
+## Continuous integration
+
+Two GitHub Actions workflows protect the repository:
+
+| Workflow | Runs on | Jobs |
+|---|---|---|
+| `.github/workflows/ci.yml` | every branch and Pull Request | `lint` (ruff), then `test` (pytest) |
+| `.github/workflows/release.yml` | every merge into `main` | the same CI, then `version`, then `tag` |
+
+A Pull Request can only be merged when `lint` and `test` are green. The merge
+message then decides the next SemVer tag:
+
+| Message starts with | Tag |
+|---|---|
+| `fix:` | PATCH |
+| `feat:` | MINOR |
+| `feat!:` | MAJOR |
+| `docs:`, `test:`, `ci:`, `chore:` | none |
+
+Run the same checks locally before pushing:
+
+```bash
+python -m pip install -r requirements.txt
+ruff format .
+ruff check .
+pytest -q
+```
+
 ## Security
 
 Never commit:
