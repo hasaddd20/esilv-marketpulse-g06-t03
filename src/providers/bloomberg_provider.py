@@ -45,6 +45,9 @@ def normalize_bloomberg_history(observations, canonical_ticker):
 
 def _get_sample_prices(canonical_ticker, sample):
     """Find the requested series in the loaded sample and normalize it."""
+    if canonical_ticker not in BLOOMBERG_IDENTIFIERS:
+        raise ValueError(f"No Bloomberg identifier mapped for {canonical_ticker}.")
+
     identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
     for series in sample["series"]:
         if series["provider_identifier"] == identifier:
