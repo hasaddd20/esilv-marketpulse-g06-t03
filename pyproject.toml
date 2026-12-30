@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Only the application and its tests are linted: these folders hold course
+# material and individual evidence, which must stay as submitted.
+extend-exclude = ["data", "docs", "evidence", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
